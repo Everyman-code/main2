@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 165 25% 96%;
+    --foreground: 205 60% 14%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 205 60% 14%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 205 60% 14%;
+
+    --primary: 172 64% 33%;
+    --primary-foreground: 0 0% 100%;
+    --primary-glow: 168 55% 48%;
+    --primary-deep: 200 70% 18%;
+
+    --secondary: 168 30% 92%;
+    --secondary-foreground: 205 60% 14%;
+
+    --muted: 168 20% 90%;
+    --muted-foreground: 205 20% 40%;
+
+    --accent: 168 55% 48%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 75% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --warning: 38 92% 50%;
+
+    --border: 168 20% 86%;
+    --input: 168 20% 86%;
+    --ring: 172 64% 33%;
+
+    --radius: 1rem;
+
+    --gradient-brand: linear-gradient(135deg, hsl(200 70% 18%), hsl(172 64% 33%) 55%, hsl(168 55% 48%));
+    --gradient-button: linear-gradient(135deg, hsl(200 70% 22%), hsl(172 64% 38%));
+    --gradient-button-hover: linear-gradient(135deg, hsl(200 70% 18%), hsl(172 64% 33%));
+    --gradient-progress: linear-gradient(90deg, hsl(200 70% 28%), hsl(172 64% 38%), hsl(168 55% 50%));
+    --gradient-bg: linear-gradient(180deg, hsl(165 25% 97%), hsl(168 25% 94%));
+
+    --shadow-card: 0 4px 24px -8px hsl(200 40% 20% / 0.10);
+    --shadow-soft: 0 2px 12px -4px hsl(200 40% 20% / 0.08);
+    --shadow-button: 0 6px 20px -6px hsl(172 64% 33% / 0.45);
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html, body, #root { height: 100%; }
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-image: var(--gradient-bg);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    font-family: 'Manrope', system-ui, sans-serif;
+    @apply tracking-tight;
+    color: hsl(var(--primary-deep));
+  }
+}
+
+@layer utilities {
+  .gradient-text {
+    background: var(--gradient-brand);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .gradient-button {
+    background: var(--gradient-button);
+    box-shadow: var(--shadow-button);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+  }
+  .gradient-button:hover:not(:disabled) {
+    background: var(--gradient-button-hover);
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+  }
+  .gradient-button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .gradient-progress { background: var(--gradient-progress); }
+  .card-soft {
+    background: hsl(var(--card));
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-card);
+    border: 1px solid hsl(var(--border));
+  }
+  .ekg-line {
+    stroke: hsl(var(--primary));
+    stroke-width: 2;
+    fill: none;
+    opacity: 0.45;
+  }
+  .pulse-dot {
+    animation: pulse-scale 1.4s ease-in-out infinite;
+  }
+  @keyframes pulse-scale {
+    0%, 100% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.15); opacity: 0.7; }
+  }
+  .fade-in {
+    animation: fade-in 0.4s ease-out;
+  }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
